@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your conversations | Nova AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+</head>
+<body class="chat-page" data-page="chat">
+  <div class="chat-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand sidebar-brand" href="/" aria-label="Nova AI home"><span class="brand-mark" aria-hidden="true">✦</span><span>nova<span class="brand-light">.ai</span></span></a>
+      <button id="new-chat-button" class="button new-chat-button" type="button"><span class="new-chat-plus">+</span> New conversation</button>
+      <div class="history-heading"><span>YOUR HISTORY</span><span class="history-line"></span></div>
+      <div id="chat-list" class="chat-list" aria-label="Previous conversations"></div>
+      <div id="sidebar-message" class="sidebar-message" role="status"></div>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip"><span class="tip-icon">✦</span><div><strong>A thought to keep</strong><p>Your conversations are private and saved to your account.</p></div></div>
+        <div class="profile-row">
+          <div id="user-avatar" class="user-avatar">N</div>
+          <div class="profile-info"><strong id="user-name">Loading...</strong><span id="user-email"></span></div>
+          <button id="logout-button" class="icon-button logout-button" type="button" aria-label="Log out" title="Log out">↗</button>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <main class="chat-main">
+      <header class="chat-topbar">
+        <button id="sidebar-toggle" class="icon-button sidebar-toggle" type="button" aria-label="Open conversation history">☰</button>
+        <div class="topbar-title"><span class="brand-mark mini">✦</span><span>Nova <span class="topbar-divider">/</span> <span id="current-chat-label">New conversation</span></span></div>
+        <div class="secure-label"><span></span> Private space</div>
+      </header>
+      <div id="demo-banner" class="demo-banner" hidden>Demo mode is on — these sample responses are not AI-generated.</div>
+      <section id="conversation" class="conversation" aria-live="polite">
+        <div id="welcome-state" class="welcome-state">
+          <div class="welcome-orbit"><span>✦</span></div>
+          <p class="eyebrow">A FRESH PAGE</p>
+          <h1>What’s on your mind?</h1>
+          <p class="welcome-copy">Ask a question, explore a new idea, or start with one of these.</p>
+          <div class="suggestion-grid">
+            <button type="button" class="suggestion-card" data-suggestion="Explain a complex topic in simple terms"><span class="suggestion-icon lavender">✳</span><span><strong>Make it make sense</strong><small>Explain a complex topic simply</small></span><span class="suggestion-arrow">↗</span></button>
+            <button type="button" class="suggestion-card" data-suggestion="Help me brainstorm creative project ideas"><span class="suggestion-icon peach">✧</span><span><strong>Find a new angle</strong><small>Brainstorm a few fresh ideas</small></span><span class="suggestion-arrow">↗</span></button>
+            <button type="button" class="suggestion-card" data-suggestion="Help me write a clear and thoughtful email"><span class="suggestion-icon blue">⌁</span><span><strong>Find the right words</strong><small>Draft something with confidence</small></span><span class="suggestion-arrow">↗</span></button>
+            <button type="button" class="suggestion-card" data-suggestion="Create a simple step-by-step plan for learning a new skill"><span class="suggestion-icon green">⤴</span><span><strong>Make a little progress</strong><small>Turn a goal into a simple plan</small></span><span class="suggestion-arrow">↗</span></button>
+          </div>
+        </div>
+        <div id="message-list" class="message-list"></div>
+      </section>
+      <footer class="composer-area">
+        <form id="message-form" class="composer">
+          <label class="sr-only" for="message-input">Your message</label>
+          <textarea id="message-input" rows="1" maxlength="4000" placeholder="Ask anything..." required></textarea>
+          <div class="composer-bottom"><span class="composer-hint">Thoughtful conversations start here.</span><button id="send-button" class="send-button" type="submit" aria-label="Send message">↑</button></div>
+        </form>
+        <p class="disclaimer">Nova can make mistakes. Check important information with a trusted source.</p>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
